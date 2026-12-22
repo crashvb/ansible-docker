@@ -1,4 +1,4 @@
-FROM crashvb/base:26.04-202609281702@sha256:dfc9cac1857271a0962cdf7416717a8b788c0b9001dddc77428f17420a966dcc AS builder
+FROM crashvb/base:26.04-202612221448@sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9 AS builder
 ARG python_version=3.14.7
 RUN docker-apt \
 	build-essential \
@@ -23,14 +23,14 @@ RUN docker-apt \
 RUN PYENV_ROOT="/opt/pyenv" PATH="/opt/pyenv/bin:/opt/pyenv/shims:${PATH}" pyenv install ${python_version}
 
 
-FROM crashvb/base:26.04-202609281702@sha256:dfc9cac1857271a0962cdf7416717a8b788c0b9001dddc77428f17420a966dcc
+FROM crashvb/base:26.04-202612221448@sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9
 ARG org_opencontainers_image_created=undefined
 ARG org_opencontainers_image_revision=undefined
 ARG python_version=3.14.7
 LABEL \
 	org.opencontainers.image.authors="Richard Davis <crashvb@gmail.com>" \
-	org.opencontainers.image.base.digest="sha256:dfc9cac1857271a0962cdf7416717a8b788c0b9001dddc77428f17420a966dcc" \
-	org.opencontainers.image.base.name="crashvb/base:26.04-202609281702" \
+	org.opencontainers.image.base.digest="sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9" \
+	org.opencontainers.image.base.name="crashvb/base:26.04-202612221448" \
 	org.opencontainers.image.created="${org_opencontainers_image_created}" \
 	org.opencontainers.image.description="Image containing ansible." \
 	org.opencontainers.image.licenses="Apache-2.0" \
