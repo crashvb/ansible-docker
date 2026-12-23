@@ -21,6 +21,10 @@ RUN docker-apt \
 	xz-utils \
 	zlib1g-dev && \
 	git clone https://github.com/pyenv/pyenv.git "${PYENV_ROOT}"
+# https://bugs.launchpad.net/ubuntu/+source/rust-coreutils/+bug/2171960
+RUN sed --in-place 's|^#!/usr/bin/env bash$|#!/bin/bash|' \
+	"${PYENV_ROOT}"/libexec/* \
+	"${PYENV_ROOT}"/plugins/python-build/bin/*
 RUN PATH="${PYENV_ROOT}/bin:${PYENV_ROOT}/shims:${PATH}" pyenv install ${python_version}
 
 
