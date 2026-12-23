@@ -1,5 +1,6 @@
 FROM crashvb/base:26.04-202612221448@sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9 AS builder
 ARG python_version=3.14.7
+ENV PYENV_ROOT=/usr/local/share/python
 RUN docker-apt \
 	build-essential \
 	curl \
@@ -19,8 +20,8 @@ RUN docker-apt \
 	wget \
 	xz-utils \
 	zlib1g-dev && \
-	git clone https://github.com/pyenv/pyenv.git "/opt/pyenv"
-RUN PYENV_ROOT="/opt/pyenv" PATH="/opt/pyenv/bin:/opt/pyenv/shims:${PATH}" pyenv install ${python_version}
+	git clone https://github.com/pyenv/pyenv.git "${PYENV_ROOT}"
+RUN PATH="${PYENV_ROOT}/bin:${PYENV_ROOT}/shims:${PATH}" pyenv install ${python_version}
 
 
 FROM crashvb/base:26.04-202612221448@sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9
@@ -43,11 +44,11 @@ LABEL \
 ENV \
 	LANG=C.UTF-8 \
 	LC_ALL=C.UTF-8 \
-	PYENV_ROOT="/opt/pyenv" \
-	PATH="/opt/pyenv/versions/${python_version}/bin:/opt/pyenv/bin:/opt/pyenv/shims:${PATH}"
-COPY --from=builder /opt/pyenv /opt/pyenv
+	PYENV_ROOT=/usr/local/share/python
+ENV PATH="${PYENV_ROOT}/versions/${python_version}/bin:${PYENV_ROOT}/bin:${PYENV_ROOT}/shims:${PATH}"
+COPY --from=builder ${PYENV_ROOT} ${PYENV_ROOT}
 RUN echo "#!/bin/bash" >> /etc/profile.d/pyenv.sh && \
-	echo "export PYENV_ROOT=\"/opt/pyenv\"" >> /etc/profile.d/pyenv.sh && \
+	echo "export PYENV_ROOT=\"${PYENV_ROOT}\"" >> /etc/profile.d/pyenv.sh && \
 	echo "export PATH=\"\${PYENV_ROOT}/versions/${python_version}/bin:\${PYENV_ROOT}/bin:\${PYENV_ROOT}/shims:\${PATH}\"" >> /etc/profile.d/pyenv.sh
 # hadolint ignore=DL3013
 RUN docker-apt git-core jq openssh-client sshpass && \
